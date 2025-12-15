@@ -1,0 +1,26 @@
+<%- include('../../layout/header.html') %>
+
+<header class="page-header">
+    <h2><%= title %></h2>
+</header>
+
+<div class="page-body">
+    <!-- Verification of pokemons list -->
+    <% if (pokemons.length === 0) { %>
+
+        <p>No pokemons found.</p>
+
+    <% } else { %>
+
+    <!-- List of pokemons -->
+    <% pokemons.forEach(pokemon => { %>
+        <a href="/pokemon/<%= pokemon.id %>">
+            <img src="<%= pokemon.image %>" alt="<%= pokemon.name %>">
+            <h3><%= pokemon.name %></h3>
+        </a>
+    <% }); %>
+
+    <% } %>
+</div>
+
+<%- include('../../layout/footer.html') %>
